@@ -1,0 +1,158 @@
+{
+  "title": "开始",
+  "groups": [
+    {
+      "title": "通勤",
+      "tiles": [
+        {
+          "id": "departures",
+          "size": "wide",
+          "kind": "list",
+          "rows": [
+            "3 分钟   中央站",
+            "8 分钟   港东站"
+          ],
+          "label": "下一班车",
+          "color": "#007b83",
+          "interval": 6,
+          "animation": "peek",
+          "frames": [
+            {
+              "rows": [
+                "4 分钟   河岸站",
+                "12 分钟   老城站"
+              ],
+              "label": "下一班车"
+            }
+          ]
+        },
+        {
+          "id": "inbox",
+          "size": "medium",
+          "kind": "badge",
+          "icon": "mail",
+          "badge": "3",
+          "label": "邮件",
+          "color": "#305fac",
+          "animation": "flip",
+          "frames": [
+            {
+              "kind": "list",
+              "icon": "",
+              "rows": [
+                "工作室来信",
+                "时刻表有更新"
+              ],
+              "label": "3 封未读"
+            }
+          ]
+        },
+        {
+          "id": "calendar",
+          "size": "medium",
+          "kind": "text",
+          "value": "17",
+          "label": "日历",
+          "color": "#a54238"
+        }
+      ]
+    },
+    {
+      "title": "照片",
+      "tiles": [
+        {
+          "id": "photos",
+          "size": "large",
+          "kind": "photo",
+          "image": "res://addons/metro/art/land0.svg",
+          "label": "照片",
+          "color": "#303b46",
+          "interval": 7,
+          "animation": "cycle",
+          "frames": [
+            {
+              "image": "res://addons/metro/art/land1.svg",
+              "label": "海湾"
+            },
+            {
+              "image": "res://addons/metro/art/land2.svg",
+              "label": "暮色"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "常用",
+      "tiles": [
+        {
+          "id": "weather",
+          "size": "medium",
+          "kind": "text",
+          "value": "18°",
+          "label": "天气",
+          "color": "#19729a",
+          "animation": "peek",
+          "frames": [
+            {
+              "value": "16°",
+              "label": "夜间天气"
+            }
+          ]
+        },
+        {
+          "id": "music",
+          "size": "medium",
+          "kind": "icon",
+          "icon": "music",
+          "label": "音乐",
+          "color": "#a74464"
+        },
+        {
+          "id": "map",
+          "size": "small",
+          "icon": "map",
+          "label": "地图",
+          "color": "#377655"
+        },
+        {
+          "id": "settings",
+          "size": "small",
+          "icon": "gear",
+          "label": "设置",
+          "color": "#555a78"
+        },
+        {
+          "id": "library",
+          "size": "small",
+          "icon": "library",
+          "label": "磁贴样式",
+          "color": "#916228"
+        },
+        {
+          "id": "camera",
+          "size": "small",
+          "icon": "camera",
+          "label": "相机",
+          "color": "#387480"
+        },
+        {
+          "id": "route",
+          "size": "wide",
+          "kind": "route",
+          "label": "港口线",
+          "color": "#364d63"
+        },
+        {
+          "id": "launch_demo",
+          "size": "wide",
+          "kind": "icon",
+          "icon": "play",
+          "label": "启动应用",
+          "color": "#6541a2",
+          "foreground": "#ffffff"
+        }
+      ]
+    }
+  ]
+}

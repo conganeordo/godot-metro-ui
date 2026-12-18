@@ -1,0 +1,46 @@
+# Godot import state, local Godot paths and Android build state
+/.godot/
+/.godot-path
+/android/
+*.tmp
+*.translation
+*.log
+
+# Local output and private references; only the Godot exclusion markers are tracked
+/validation/*
+!/validation/.gdignore
+/archive/*
+!/archive/.gdignore
+/dist/
+/references/
+/research/
+*.apk
+*.aab
+*.pck
+*.exe
+*.dll
+*.so
+*.dylib
+*.zip
+*.7z
+*.avi
+*.mp4
+
+# Secrets, keys and machine-local SDK settings
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.key
+*.pem
+local.properties
+export_credentials.cfg
+
+# Tool caches and OS files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
