@@ -1,0 +1,49 @@
+name: Add-on integration
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: addon-integration-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  consumer:
+    name: Godot 4.8 / clean add-on install
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Godot 4.8 stable
+        shell: bash
+        env:
+          GODOT_ASSET: Godot_v4.8-stable_linux.x86_64.zip
+          GODOT_SHA256: df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893
+        run: |
+          set -euo pipefail
+          engine_dir="$(mktemp -d "$RUNNER_TEMP/godot.XXXXXX")"
+          archive="$engine_dir/$GODOT_ASSET"
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 \
+            --output "$archive" \
+            "https://github.com/godotengine/godot-builds/releases/download/4.8-stable/$GODOT_ASSET"
+          printf '%s  %s\n' "$GODOT_SHA256" "$archive" | sha256sum --check --strict
+          unzip -q "$archive" -d "$engine_dir"
+          godot="$engine_dir/Godot_v4.8-stable_linux.x86_64"
+          chmod +x "$godot"
+          "$godot" --version | grep '^4\.8\.stable\.'
+          echo "GODOT_BIN=$godot" >> "$GITHUB_ENV"
+
+      - name: Package and test a fresh consumer
+        shell: pwsh
+        run: |
+          ./tools/release/build-addon.ps1 -Name metro-ci-addon
+          ./tests/consumer/test-addon-zip.ps1 -Archive ./dist/metro-ci-addon.zip

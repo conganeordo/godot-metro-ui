@@ -4,7 +4,7 @@
 
 一个独立的 Metro 风格 Godot 组件库。动态磁贴、全景浏览、页面过场和中文排版都在里面。你可以先玩完整示例，也可以只把组件复制进自己的项目。
 
-[`Godot 4.8`](https://godotengine.org/download/archive/4.8-stable/) · [`MIT`](LICENSE) · [快速开始](#快速开始) · [界面预览](#界面预览) · [接入项目](#接入项目) · [参与开发](#参与开发)
+[`Godot 4.8`](https://godotengine.org/download/archive/4.8-stable/) · [`MIT`](LICENSE) · [下载组件包](https://github.com/conganeordo/godot-metro-ui/releases) · [快速开始](#快速开始) · [界面预览](#界面预览) · [接入项目](#接入项目) · [参与开发](#参与开发)
 
 ![Metro UI for Godot：Windows 实际运行画面，左侧是桌面开始屏的彩色动态磁贴，右侧是窄屏手机开始页](docs/media/hero.png)
 
@@ -44,7 +44,7 @@ godot --path .
 
 ## 接入项目
 
-把整个 [`addons/metro/`](addons/metro/) 目录复制到 `res://addons/metro/`，保留其路径和许可证。不用启用插件，也不用注册 Autoload。下面的脚本可挂到全屏 `Control`，用一块带未读数的磁贴起步：
+只需要组件库？从 [GitHub Releases](https://github.com/conganeordo/godot-metro-ui/releases) 下载 `metro-addon-*.zip`，解压到你的项目根目录；ZIP 已包含相应许可证与字体。可用随附 SHA-256 校验和验证下载。也可以从源码把整个 [`addons/metro/`](addons/metro/) 目录复制到 `res://addons/metro/`，保留其路径和许可证。不用启用插件，也不用注册 Autoload。下面的脚本可挂到全屏 `Control`，用一块带未读数的磁贴起步：
 
 ```gdscript
 extends Control
@@ -88,13 +88,14 @@ Windows PowerShell 可用 `New-Item -ItemType Directory -Force dist/android` 创
 
 组件在 [`addons/metro/`](addons/metro/)，示例在 [`demo/`](demo/)，回归与独立集成测试在 [`tests/`](tests/)。改动公共 API 时请同步更新示例和测试。提交界面或动效 PR 时，附上复现步骤、平台和一张实际运行截图或录屏；不要把导出包、本地路径或密钥提交进仓库。
 
-在 Windows 用 PowerShell 7 跑测试：
+打开、重新打开或更新 PR 时，GitHub Actions 会用官方 Godot 4.8 在 Linux 上把组件打成 ZIP，核对许可证，并把它安装进一个不依赖演示项目的空白工程。首次外部贡献的检查可能需要维护者批准运行。用 PowerShell 7 可在本地复现同一项检查：
 
 ```powershell
-.\tools\qa\Invoke-Smoke.ps1
-.\tests\consumer\test-consumer.ps1
+./tools/release/build-addon.ps1 -Name metro-local-check
+./tests/consumer/test-addon-zip.ps1 -Archive ./dist/metro-local-check.zip -Godot /path/to/godot
 ```
 
+如果 Godot 已在 PATH 上，可省略 -Godot。Windows 上也可运行 tools/qa/Invoke-Smoke.ps1 做窗口交互回归。
 可用 [`build-addon.ps1`](tools/release/build-addon.ps1) 准备独立组件包。窗口回归使用 Godot 输入事件，不代替外接设备或手机真机验证。
 
 ## 许可证
